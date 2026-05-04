@@ -1,0 +1,18 @@
+<nav class="mb-12">
+  <button
+    onclick="history.back()"
+    class="text-sm font-black uppercase tracking-widest text-black/70 hover:text-black transition-colors cursor-pointer flex items-center gap-2"
+  >
+    <span>←</span> Retour
+  </button>
+
+  <script>
+    // Reload auto de la page systematique
+    if (!sessionStorage.getItem("_reloaded")) {
+      sessionStorage.setItem("_reloaded", "true");
+      window.location.reload();
+    } else {
+      sessionStorage.removeItem("_reloaded");
+    }
+  </script>
+</nav>
