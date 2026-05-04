@@ -1,19 +1,39 @@
 ---
 import "../style/global.css";
 import Footer from "../components/Footer.astro";
+
+let errorMsg = "";
+
+if (Astro.request.method === "POST") {
+  const formData = await Astro.request.formData();
+
+  const password = formData.get("password")?.toString();
+
+  if (password === import.meta.env.AUTH_PASSWORD) {
+    // Pose du cookie d'accès
+    Astro.cookies.set(
+      import.meta.env.COOKIE_NAME,
+      import.meta.env.COOKIE_VALUE,
+      { path: "/" },
+    );
+
+    return Astro.redirect("/accueil");
+  } else {
+    errorMsg = "Mot de passe incorrect.";
+  }
+}
 ---
 
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Accès | Protocole Test</title>
+    <title>Connexion | Protocole Test</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap"
       rel="stylesheet"
     />
   </head>
-
   <body
     class="bg-[#f5f5f5] h-screen w-screen overflow-hidden flex items-center justify-center font-['Inter'] antialiased text-black"
   >
@@ -23,47 +43,56 @@ import Footer from "../components/Footer.astro";
           <h1
             class="text-5xl font-black tracking-tighter uppercase leading-[0.9] mb-4"
           >
-            Protocole<br />De Test
+            Login<br />V1
           </h1>
         </header>
 
-        <div class="space-y-4 mb-12">
-          <a
-            href="./admin/gestion-test"
-            class="group flex items-end justify-between border-b border-black/10 pb-2 hover:border-black transition-colors"
-          >
-            <span
-              class="text-sm uppercase tracking-widest font-black text-black/70 group-hover:text-black"
-              >01. EDIT TEST</span
-            >
-            <span class="text-sm font-bold text-black/50 group-hover:text-black"
-              >Admin</span
-            >
-          </a>
-          <a
-            href="./user/view-test"
-            class="group flex items-end justify-between border-b border-black/10 pb-2 hover:border-black transition-colors"
-          >
-            <span
-              class="text-sm uppercase tracking-widest font-black text-black/70 group-hover:text-black"
-              >02. COMPLETION TESTS</span
-            >
-            <span class="text-sm font-bold text-black/50 group-hover:text-black"
-              >User</span
-            >
-          </a>
-        </div>
+        {
+          errorMsg && (
+            <p class="text-[10px] text-red-600 font-bold uppercase tracking-widest mb-4">
+              {errorMsg}
+            </p>
+          )
+        }
 
-        <div
-          class="mb-12 space-y-1 text-[10px] font-bold tracking-widest uppercase"
-        >
-          <p class="text-black/30">
-            Status: <span class="text-black">En cours de dev</span>
-          </p>
-          <p class="text-black/30">
-            Security: <span class="text-black">RLS non actif</span>
-          </p>
-        </div>
+        <form method="POST" class="space-y-6 mb-12">
+          <div>
+            <label
+              class="block text-[10px] font-black uppercase tracking-widest mb-1 text-black/40"
+              >Identifiant</label
+            >
+            <!-- L'attribut readonly bloque le champ sur "user" -->
+            <input
+              type="text"
+              name="identifiant"
+              value="user"
+              readonly
+              class="w-full bg-transparent border-b border-black/20 py-2 focus:outline-none focus:border-black text-black/50 cursor-not-allowed"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-black uppercase tracking-widest mb-1 text-black/40"
+              >Mot de passe</label
+            >
+            <input
+              type="password"
+              name="password"
+              required
+              class="w-full bg-transparent border-b border-black/20 py-2 focus:outline-none focus:border-black"
+              autofocus
+            />
+          </div>
+          <button
+            type="submit"
+            class="group flex items-center justify-center w-full border-2 border-black py-2 hover:bg-black transition-colors cursor-pointer mt-4"
+          >
+            <span
+              class="text-xs uppercase tracking-widest font-black text-black group-hover:text-white"
+              >Connexion</span
+            >
+          </button>
+        </form>
 
         <Footer />
       </div>
