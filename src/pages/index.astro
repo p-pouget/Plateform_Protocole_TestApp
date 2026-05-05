@@ -14,7 +14,13 @@ if (Astro.request.method === "POST") {
     Astro.cookies.set(
       import.meta.env.COOKIE_NAME,
       import.meta.env.COOKIE_VALUE,
-      { path: "/" },
+      {
+        path: "/",
+        httpOnly: true, // Empêche le JavaScript malveillant d'accéder au cookie
+        secure: import.meta.env.PROD, // Active le HTTPS uniquement en production
+        sameSite: "strict", // Empêche l'envoi du cookie lors de rebonds depuis d'autres sites
+        maxAge: 60 * 60 * 24 * 2, // Optionnel : expire après 2 jours
+      },
     );
 
     return Astro.redirect("/accueil");
@@ -43,7 +49,7 @@ if (Astro.request.method === "POST") {
           <h1
             class="text-5xl font-black tracking-tighter uppercase leading-[0.9] mb-4"
           >
-            Login<br />V1
+            Login -<br />Protocole Test
           </h1>
         </header>
 
@@ -56,12 +62,12 @@ if (Astro.request.method === "POST") {
         }
 
         <form method="POST" class="space-y-6 mb-12">
-          <div>
+          <!-- <div>
             <label
               class="block text-[10px] font-black uppercase tracking-widest mb-1 text-black/40"
               >Identifiant</label
             >
-            <!-- L'attribut readonly bloque le champ sur "user" -->
+            
             <input
               type="text"
               name="identifiant"
@@ -69,7 +75,7 @@ if (Astro.request.method === "POST") {
               readonly
               class="w-full bg-transparent border-b border-black/20 py-2 focus:outline-none focus:border-black text-black/50 cursor-not-allowed"
             />
-          </div>
+          </div> -->
           <div>
             <label
               class="block text-[10px] font-black uppercase tracking-widest mb-1 text-black/40"
