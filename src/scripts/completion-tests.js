@@ -76,12 +76,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     <h2 class="text-2xl font-black uppercase tracking-tighter">
       ${protocole.nom_projet} <br /><span class="text-xs font-bold text-black/50"> ${protocole.created_at}</span>
     </h2>
-    <button
-      type="button"
-      class="btn-delete h-8 px-4 flex items-center justify-center border-2 border-black font-black text-xs uppercase hover:bg-black hover:text-white transition-all cursor-pointer"
-    >
-      Delete
-    </button>
+   
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
